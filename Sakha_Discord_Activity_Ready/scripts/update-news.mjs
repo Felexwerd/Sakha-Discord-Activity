@@ -5,7 +5,7 @@ const query = '(Якутия OR Саха) (культура OR музей OR О�
 const feedUrl = 'https://news.google.com/rss/search?q=' + encodeURIComponent(query) + '&hl=ru&gl=RU&ceid=RU:ru';
 const allowed = ['yakutmuseum.ru','olonkho.nlrs.ru','nlrs.ru','sakhamuseum.ru','culture.ru','ysia.ru','sakha.gov.ru'];
 const decode = value => (value || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
-const get = (block, tag) => decode((block.match(new RegExp('<'+tag+'[^>]*>([\s\S]*?)</'+tag+'>','i')) || [])[1] || '');
+const get = (block, tag) => decode((block.match(new RegExp('<'+tag+'[^>]*>([\\\\s\\\\S]*?)</'+tag+'>','i')) || [])[1] || '');
 const allowedHost = host => allowed.some(domain => host === domain || host.endsWith('.'+domain));
 const previous = await readFile(output,'utf8').then(JSON.parse).catch(()=>({items:[]}));
 const response = await fetch(feedUrl,{headers:{'user-agent':'Mozilla/5.0 SakhaCultureJournal/1.0'},signal:AbortSignal.timeout(20000)});
