@@ -1,0 +1,32 @@
+{
+  "updatedAt": "2026-12-16T00:00:00.000Z",
+  "items": [
+    {
+      "title": "Приём заявок на грантовый конкурс по созданию среды Олонхо продлён",
+      "description": "На портале Олонхо опубликовано сообщение о продлении приёма заявок на грантовый конкурс для школ. Следите за условиями и сроками на сайте проекта.",
+      "url": "https://olonkho.nlrs.ru/",
+      "date": "2026-12-11",
+      "source": "Портал Олонхо",
+      "category": "ОЛОНХО",
+      "image": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "title": "Якутский музей выпустил открытки с коллекцией традиционных чоронов",
+      "description": "В музейном проекте представлены изображения исторических сосудов, отражающих художественное наследие и традиции народа Саха.",
+      "url": "https://yakutmuseum.ru/news/yakutskij-muzej-predstavlyaet-kollektsiyu-choronov-v-novom-formate-otkrytok/",
+      "date": "2026-06-29",
+      "source": "Якутский государственный музей",
+      "category": "МУЗЕЙ",
+      "image": "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=900&q=85"
+    },
+    {
+      "title": "Выставка «Чорон — символ благополучия и единства»",
+      "description": "Экспозиция знакомит с историей традиционного ритуального сосуда и предметами кумысной утвари из музейных фондов.",
+      "url": "https://yakutmuseum.ru/news/otkrylas-vystavka-choron-simvol-blagopoluchiya-i-edinstva-jeleeh-choroon-b-gem-sitime/",
+      "date": "2026-06-12",
+      "source": "Якутский государственный музей",
+      "category": "ТРАДИЦИИ",
+      "image": "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=900&q=85"
+    }
+  ]
+}
