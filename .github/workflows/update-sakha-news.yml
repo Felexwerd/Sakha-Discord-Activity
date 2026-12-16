@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
+concurrency:
+  group: sakha-journal-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
@@ -17,6 +20,11 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify the website build
+        working-directory: Sakha_Discord_Activity_Ready
+        run: |
+          npm install
+          npm run build
       - name: Refresh verified culture sources
         working-directory: Sakha_Discord_Activity_Ready
         run: node scripts/update-news.mjs
@@ -27,6 +35,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add Sakha_Discord_Activity_Ready/public/data/news.json
             git commit -m "Update Sakha culture news"
+            git pull --rebase origin main
             git push
           else
             echo "No journal changes."
