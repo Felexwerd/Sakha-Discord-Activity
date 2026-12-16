@@ -37,7 +37,8 @@ for(const block of xml.match(/<item[\s\S]*?<\/item>/gi) || []){
   const category=/олонхо|эпос/i.test(title+' '+description)?'ОЛОНХО':/музе|выстав|коллекц/i.test(title+' '+description)?'МУЗЕЙ':/ысыах|обряд|традиц/i.test(title+' '+description)?'ТРАДИЦИИ':'КУЛЬТУРА';
   items.push({title,description:description.slice(0,360),url,date:date?new Date(date).toISOString():'',source:sourceName||sourceHost,category,image});
 }
-const merged=new Map([...items,...(previous.items||[])].filter(item=>item.url).map(item=>[item.url,item]));
+const relevant = item => /(олонхо|ысыах|хомус|культур|музе|традиц|фольклор|наслед|искусств|ремесл|костюм|обряд|сказител|фестивал|выстав|археолог|истори|памятник|этнограф)/i.test((item.title||'')+' '+(item.description||''));
+const merged=new Map([...items,...(previous.items||[]).filter(relevant)].filter(item=>item.url).map(item=>[item.url,item]));
 const sorted=[...merged.values()].sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)).slice(0,18);
 if(items.length===0 && sorted.length===0) throw new Error('No matching culture articles returned; existing feed preserved.');
 await mkdir(new URL('../public/data/',import.meta.url),{recursive:true});
