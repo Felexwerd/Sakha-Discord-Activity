@@ -1,28 +1,31 @@
-name: Update Sakha culture news
+name: Update Sakha culture journal
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "25 5 * * *"
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   refresh-news:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Fetch latest culture news and article photos
-        run: node Sakha_Discord_Activity_Ready/scripts/update-news.mjs
-      - name: Publish updated feed to repository
+          node-version: 22
+      - name: Refresh verified culture sources
+        working-directory: Sakha_Discord_Activity_Ready
+        run: node scripts/update-news.mjs
+      - name: Commit changed journal
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Sakha_Discord_Activity_Ready/public/data/news.json
-          if git diff --cached --quiet; then
-            echo "No new articles."
-          else
-            git commit -m "chore: refresh Sakha culture news"
+          if [[ -n "$(git status --porcelain Sakha_Discord_Activity_Ready/public/data/news.json)" ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Sakha_Discord_Activity_Ready/public/data/news.json
+            git commit -m "Update Sakha culture news"
             git push
+          else
+            echo "No journal changes."
           fi
