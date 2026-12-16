@@ -1,7 +1,7 @@
 import { DiscordSDK } from "@discord/embedded-app-sdk";
 import "./style.css";
 
-const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || "";
+const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || "1293339855496941639";
 const app = document.querySelector("#app");
 
 app.innerHTML = `
@@ -115,3 +115,4 @@ function draw() {
 }
 addEventListener("resize", resize); resize(); draw();
 startDiscordActivity();
+import("./enhance.js");
