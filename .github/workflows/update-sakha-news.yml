@@ -1,0 +1,28 @@
+name: Update Sakha culture news
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "25 5 * * *"
+permissions:
+  contents: write
+jobs:
+  refresh-news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch latest culture news and article photos
+        run: node Sakha_Discord_Activity_Ready/scripts/update-news.mjs
+      - name: Publish updated feed to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Sakha_Discord_Activity_Ready/public/data/news.json
+          if git diff --cached --quiet; then
+            echo "No new articles."
+          else
+            git commit -m "chore: refresh Sakha culture news"
+            git push
+          fi
