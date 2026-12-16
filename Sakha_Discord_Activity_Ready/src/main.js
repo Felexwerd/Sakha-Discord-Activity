@@ -1,125 +1,39 @@
-import { DiscordSDK } from "@discord/embedded-app-sdk";
 import "./style.css";
 
-const CLIENT_ID = import.meta.env.VITE_DISCORD_CLIENT_ID || "1293339855496941639";
-const app = document.querySelector("#app");
-
-app.innerHTML = `
-  <div class="scene">
-    <div class="scene-photo"></div><div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
-    <div class="scene-vignette"></div><canvas id="snow" aria-hidden="true"></canvas>
-  </div>
-  <main class="page">
-    <header class="site-header">
-      <a class="brand" href="#" aria-label="Саха — Дух Севера"><span class="brand-seal">ᔕ</span><span class="brand-name">САХА <i>/</i> SAKHA</span></a>
-      <nav class="navigation" aria-label="Основная навигация">
-        <a href="#culture"><span>♧</span> КУЛЬТУРА</a><a href="#traditions"><span>⌁</span> ТРАДИЦИИ</a><a href="#myths"><span>✧</span> МИФОЛОГИЯ</a><button id="navMusic"><span>♫</span> МУЗЫКА</button>
-      </nav>
-      <button class="menu-button" id="menuButton" aria-label="Открыть меню">☰</button>
-    </header>
-
-    <section class="hero">
-      <div class="hero-copy">
-        <div class="eyebrow"><span></span> ЗЕМЛЯ ВЕЧНОЙ МЕРЗЛОТЫ <span></span></div>
-        <h1>ДУХ<br><em>СЕВЕРА</em></h1>
-        <p class="hero-description">Там, где небо касается бескрайней тайги,<br class="desktop-break"> а северное сияние хранит историю предков.</p>
-        <div class="hero-actions">
-          <button class="primary-button" id="enter">ВОЙТИ В МИР САХА <b>›</b></button>
-          <button class="listen-button" id="listen"><span class="listen-icon">▶</span><span>Слушать<br>национальную музыку</span></button>
-        </div>
-        <p class="connection-status" id="hint">Подключение к Discord Activity…</p>
-        <p class="participant-count" id="people">УЧАСТНИКИ АКТИВНОСТИ <b>—</b></p>
-      </div>
-      <div class="hero-emblem" aria-hidden="true">
-        <div class="sun-glow"></div><div class="sun-disc"></div>
-        <div class="mountain-range mountain-back"></div><div class="mountain-range mountain-front"></div>
-        <div class="sacred-mark">✧</div><div class="hero-caption">САХА · ЯКУТИЯ</div>
-      </div>
-      <div class="hero-bottom-note">РЕСПУБЛИКА САХА (ЯКУТИЯ) <span>•</span> 62° СЕВЕРНОЙ ШИРОТЫ</div>
-    </section>
-
-    <section class="feature-grid" aria-label="Разделы культуры">
-      <a class="feature-card culture-card" id="culture" href="#culture-story"><span class="card-overlay"></span><span class="card-text"><strong>Культура народа Саха</strong><small>Уникальная культура и искусство<br>якутского народа</small></span><span class="card-arrow">↗</span></a>
-      <a class="feature-card tradition-card" id="traditions" href="#traditions-story"><span class="card-overlay"></span><span class="card-text"><strong>Традиции и обычаи</strong><small>Древние традиции, живущие<br>в наших сердцах</small></span><span class="card-arrow">↗</span></a>
-      <a class="feature-card myth-card" id="myths" href="#myths-story"><span class="card-overlay"></span><span class="card-text"><strong>Легенды Севера</strong><small>Духовные легенды и предания<br>Якутии</small></span><span class="card-arrow">↗</span></a>
-    </section>
-    <section class="stories">
-      <article id="culture-story"><span>01 / НАСЛЕДИЕ</span><h2>Культура народа Саха</h2><p>Олонхо, хомус, ремёсла и искусство — живая память народа, передаваемая из поколения в поколение.</p></article>
-      <article id="traditions-story"><span>02 / ОБЫЧАИ</span><h2>Традиции и обычаи</h2><p>Ысыах, уважение к природе и гостеприимство раскрывают особое отношение народа Саха к миру.</p></article>
-      <article id="myths-story"><span>03 / ПРЕДАНИЯ</span><h2>Легенды Севера</h2><p>Предания о древних героях и духах природы хранят связь человека с бескрайним севером.</p></article>
-    </section>
-    <footer class="site-footer"><span>© САХА — ДУХ СЕВЕРА</span><span>УВАЖЕНИЕ К КУЛЬТУРЕ · СВЯЗЬ ПОКОЛЕНИЙ</span><span>СОЗДАНО С УВАЖЕНИЕМ К НАРОДУ САХА</span></footer>
-  </main>
-
-  <aside class="music-dock" aria-label="Музыкальный плеер">
-    <div class="track-info"><div class="waveform"><i></i><i></i><i></i><i></i><i></i><i></i></div><div><b>Саха — Дух Севера</b><small>Музыка народа Саха</small></div></div>
-    <div class="player-controls"><button id="shuffle" aria-label="Перемешать">⤨</button><button id="restart" aria-label="Сначала">|◀</button><button class="play-button" id="playPause" aria-label="Воспроизвести">▶</button><button id="nextTrack" aria-label="Следующий трек">▶|</button><button id="repeat" aria-label="Повтор">⟳</button></div>
-    <div class="volume-area"><span>◖))</span><input id="volume" type="range" min="0" max="1" step=".01" value=".72"><button id="fullscreen" aria-label="Во весь экран">⛶</button></div>
-    <div class="player-progress"><span id="progress"></span></div>
-  </aside>
-
-  <div class="welcome-modal" id="welcome"><div class="welcome-panel"><span>ЫТЫКТААХ / ДОБРО ПОЖАЛОВАТЬ</span><h2>Север приветствует тебя</h2><p>Открой для себя культуру, традиции и легенды народа Саха.</p><button id="closeWelcome">Продолжить</button></div></div>
-  <audio id="music" src="/assets/yakut-welcome.mp3" preload="metadata" loop></audio>
+const app=document.querySelector("#app");
+app.innerHTML=`
+<div class="ambient"><div class="aurora a1"></div><div class="aurora a2"></div><canvas id="snow"></canvas></div>
+<header class="topbar"><a class="brand" href="#home"><span class="seal">ᔕ</span><span>САХА <i>/ SAKHA</i></span></a><nav class="chapter-nav"><a href="#culture">01 <span>Культура</span></a><a href="#traditions">02 <span>Традиции</span></a><a href="#myths">03 <span>Легенды</span></a><a href="#journal">04 <span>Журнал</span></a></nav><button class="sound-toggle" id="soundToggle">♫ <span>ЗВУК</span></button></header>
+<main>
+<section class="chapter hero" id="home" data-chapter="0"><div class="hero-image"></div><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow"><span></span> ЗЕМЛЯ ВЕЧНОЙ МЕРЗЛОТЫ</p><h1>ДУХ<br><em>СЕВЕРА</em></h1><p class="lead">Истории, традиции и живая культура народа Саха.<br>Путешествие к истокам, которые продолжают жить.</p><div class="hero-cta"><a class="gold-button" href="#culture">НАЧАТЬ ПУТЕШЕСТВИЕ <b>↗</b></a><button class="music-link" id="listen"><span>▶</span> Слушать музыку Севера</button></div><div class="hero-meta">РЕСПУБЛИКА САХА (ЯКУТИЯ) <span>•</span> КУЛЬТУРА · ИСТОРИЯ · ПРИРОДА</div></div><div class="hero-stamp"><span>САХА</span><b>✧</b><small>ЗЕМЛЯ ПРЕДКОВ</small></div><a class="scroll-cue" href="#culture"><span></span> ЛИСТАЙТЕ ВНИЗ</a></section>
+<section class="chapter chapter-light" id="culture" data-chapter="1"><div class="chapter-head"><span class="chapter-number">ГЛАВА 01 / НАСЛЕДИЕ</span><span class="chapter-kicker">КУЛЬТУРА НАРОДА САХА</span></div><div class="chapter-layout"><div class="chapter-copy"><p class="eyebrow dark">ГОЛОСА ПОКОЛЕНИЙ</p><h2>Культура,<br><em>в которой живёт</em><br>память.</h2><p class="chapter-intro">Культура Саха — это не только старинные предметы и обряды. Это язык, музыка, эпос, ремёсла и особое чувство связи человека с природой.</p><div class="story-block"><h3>Олонхо — голос древнего мира</h3><p>Олонхо — героический эпос народа Саха, в котором переплетаются мифологические миры, судьбы героев и представления о добре, долге и гармонии. Сказитель не просто читает текст: он создаёт целое представление, меняя интонацию, ритм и голоса персонажей.</p><a class="text-link" href="https://olonkho.nlrs.ru/" target="_blank" rel="noreferrer">Исследовать мир Олонхо ↗</a></div><div class="story-block"><h3>Музыка и хомус</h3><p>Хомус — небольшой язычковый инструмент с большим выразительным диапазоном. Его ритмы напоминают дыхание, движение ветра и пульс северной земли.</p></div></div><div class="chapter-visual culture-visual"><img src="https://yakutmuseum.ru/wp-content/uploads/2026/06/choron.jpg" alt="Традиционный чорон народа Саха" onerror="this.src='https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=1200&q=85'"><div class="image-caption">НАСЛЕДИЕ НАРОДА САХА <span>01 — 04</span></div><div class="visual-note">ОЛОНХО<br>ХОМУС<br>ИСКУССТВО</div></div></div><div class="fact-strip"><div><b>ОЛОНХО</b><span>героический эпос</span></div><div><b>ХОМУС</b><span>музыка и импровизация</span></div><div><b>УРАН САХА</b><span>ремесло и орнамент</span></div></div></section>
+<section class="chapter chapter-dark" id="traditions" data-chapter="2"><div class="chapter-head"><span class="chapter-number">ГЛАВА 02 / ОБЫЧАИ</span><span class="chapter-kicker">ТРАДИЦИИ И ОБРЯДЫ</span></div><div class="chapter-layout reverse"><div class="chapter-visual traditions-visual"><img src="https://yakutmuseum.ru/wp-content/uploads/2026/06/choron.jpg" alt="Чорон — традиционный сосуд народа Саха" onerror="this.src='https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&w=1200&q=85'"><div class="image-caption">ЧОРОН — СИМВОЛ БЛАГОПОЛУЧИЯ <span>02 — 04</span></div></div><div class="chapter-copy"><p class="eyebrow">СВЯЗЬ С ПРЕДКАМИ</p><h2>Традиции,<br><em>которые объединяют.</em></h2><p class="chapter-intro">Обычаи народа Саха складывались веками. В них — уважение к старшим, гостеприимство, благодарность природе и радость общего праздника.</p><div class="story-block"><h3>Ысыах — встреча лета</h3><p>Ысыах — главный традиционный праздник народа Саха, связанный с обновлением природы, началом лета и пожеланиями благополучия. В программе праздника — осуохай, благословение алгыс, национальные состязания, музыка и общая трапеза.</p></div><div class="story-block"><h3>Чорон — больше, чем сосуд</h3><p>Традиционный чорон используют во время праздничных обрядов и угощения кумысом. Его форма и орнамент несут художественный смысл, а сам предмет стал одним из узнаваемых символов культуры Саха.</p><a class="text-link" href="https://yakutmuseum.ru/" target="_blank" rel="noreferrer">Коллекции Якутского музея ↗</a></div></div></div><div class="fact-strip"><div><b>ЫСЫАХ</b><span>праздник обновления</span></div><div><b>ОСУОХАЙ</b><span>круговой танец</span></div><div><b>АЛГЫС</b><span>благословение</span></div></div></section>
+<section class="chapter chapter-light" id="myths" data-chapter="3"><div class="chapter-head"><span class="chapter-number">ГЛАВА 03 / ПРЕДАНИЯ</span><span class="chapter-kicker">ЛЕГЕНДЫ СЕВЕРА</span></div><div class="myth-intro"><p class="eyebrow dark">МИФОЛОГИЯ И МИРОВОЗЗРЕНИЕ</p><h2>Мир, где у каждого<br><em>места есть история.</em></h2><p>В традиционном мировоззрении Саха мир наполнен взаимосвязями между человеком, природой и духовным миром. Предания объясняют устройство вселенной, происхождение обычаев и ценность гармонии.</p></div><div class="myth-cards"><article><img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Северное озеро и горы"><span>01 / ПРИРОДА</span><h3>Земля и стихии</h3><p>Реки, леса, горы и небо занимают особое место в северных преданиях. Природа здесь — не фон, а участник человеческой жизни.</p></article><article><img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85" alt="Звёздное северное небо"><span>02 / НЕБО</span><h3>Три мира Олонхо</h3><p>Эпические сказания описывают сложную вселенную, населенную разными существами и героями. Через их истории передаются нравственные ориентиры.</p></article><article><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Северный пейзаж"><span>03 / ПАМЯТЬ</span><h3>Сила предания</h3><p>Устные истории сохраняли знания, язык и память поколений. Сегодня их изучают, записывают и передают новым слушателям.</p></article></div><p class="editor-note">Материалы главы — культурно-исторический обзор. Легенды и эпические сюжеты имеют разные варианты в устной традиции.</p></section>
+<section class="chapter journal-section" id="journal" data-chapter="4"><div class="chapter-head"><span class="chapter-number">ГЛАВА 04 / СЕГОДНЯ</span><span class="chapter-kicker">НОВОСТИ И ОТКРЫТИЯ</span></div><div class="journal-heading"><div><p class="eyebrow">ЖИВАЯ КУЛЬТУРА</p><h2>Саха сегодня.<br><em>Истории продолжаются.</em></h2><p>Новости музеев, культурных проектов, экспедиций и событий Якутии. Лента обновляется автоматически.</p></div><div class="update-state"><span class="live-dot"></span><span id="updatedAt">ЗАГРУЗКА ЛЕНТЫ…</span></div></div><div class="news-grid" id="newsGrid"><article class="news-loading">Собираем последние публикации…</article></div><div class="sources-row"><span>ИСТОЧНИКИ</span><a href="https://yakutmuseum.ru/news/" target="_blank" rel="noreferrer">Якутский музей ↗</a><a href="https://olonkho.nlrs.ru/" target="_blank" rel="noreferrer">Портал Олонхо ↗</a><a href="https://archivesakha.ru/" target="_blank" rel="noreferrer">Национальный архив ↗</a></div></section>
+</main>
+<footer class="footer"><a class="brand" href="#home"><span class="seal">ᔕ</span><span>САХА <i>/ SAKHA</i></span></a><span>СОЗДАНО С УВАЖЕНИЕМ К КУЛЬТУРЕ НАРОДА САХА</span><a href="#home">НАВЕРХ ↑</a></footer>
+<div class="chapter-controls"><button id="prevChapter" aria-label="Предыдущая глава">↑</button><div id="chapterDots"><a href="#home" aria-label="Начало"></a><a href="#culture" aria-label="Культура"></a><a href="#traditions" aria-label="Традиции"></a><a href="#myths" aria-label="Легенды"></a><a href="#journal" aria-label="Новости"></a></div><button id="nextChapter" aria-label="Следующая глава">↓</button></div>
+<div class="audio-bar"><div class="audio-title"><span class="equalizer" id="equalizer">▮▮▮</span><span><b>ЗВУК СЕВЕРА</b><small>Национальная музыка Саха</small></span></div><button id="audioPlay" aria-label="Воспроизвести">▶</button><span class="audio-hint" id="audioHint">НАЖМИТЕ, ЧТОБЫ СЛУШАТЬ</span><audio id="audio" preload="none" loop></audio></div>
 `;
 
-const audio=document.querySelector("#music");
-const hint=document.querySelector("#hint");
-const people=document.querySelector("#people");
-const modal=document.querySelector("#welcome");
-const playButton=document.querySelector("#playPause");
-const waveform=document.querySelector(".waveform");
-let discordSdk=null;
-
-async function connectDiscord(){
-  try{
-    discordSdk=new DiscordSDK(CLIENT_ID);
-    await discordSdk.ready();
-    hint.textContent="Discord подключён · активность запущена";
-    await refreshParticipants();
-    setInterval(refreshParticipants,10000);
-  }catch(error){
-    console.info("Discord SDK is available when launched as an Activity.",error);
-    hint.textContent="Предпросмотр сайта · запусти его через Discord Activity для подключения";
-  }
-}
-async function refreshParticipants(){
-  if(!discordSdk)return;
-  try{
-    const result=await discordSdk.commands.getInstanceConnectedParticipants();
-    people.innerHTML="УЧАСТНИКИ АКТИВНОСТИ <b>"+(result?.participants?.length??0)+"</b>";
-  }catch{people.innerHTML="УЧАСТНИКИ АКТИВНОСТИ <b>—</b>";}
-}
-async function play(){
-  try{await audio.play();playButton.textContent="Ⅱ";waveform.classList.add("playing");document.querySelector("#listen .listen-icon").textContent="Ⅱ";}
-  catch{hint.textContent="Нажми ещё раз, чтобы разрешить воспроизведение музыки";}
-}
-function pause(){
-  audio.pause();playButton.textContent="▶";waveform.classList.remove("playing");document.querySelector("#listen .listen-icon").textContent="▶";
-}
-playButton.addEventListener("click",()=>audio.paused?play():pause());
-document.querySelector("#listen").addEventListener("click",()=>audio.paused?play():pause());
-document.querySelector("#navMusic").addEventListener("click",()=>audio.paused?play():pause());
-document.querySelector("#volume").addEventListener("input",e=>audio.volume=Number(e.target.value));
-document.querySelector("#restart").addEventListener("click",()=>{audio.currentTime=0;});
-document.querySelector("#repeat").addEventListener("click",e=>{audio.loop=!audio.loop;e.currentTarget.classList.toggle("active",audio.loop);});
-document.querySelector("#shuffle").addEventListener("click",e=>e.currentTarget.classList.toggle("active"));
-document.querySelector("#nextTrack").addEventListener("click",()=>{audio.currentTime=0;play();});
-audio.addEventListener("timeupdate",()=>{if(audio.duration)document.querySelector("#progress").style.width=(audio.currentTime/audio.duration*100)+"%";});
-document.querySelector("#enter").addEventListener("click",()=>{modal.classList.add("visible");});
-document.querySelector("#closeWelcome").addEventListener("click",()=>modal.classList.remove("visible"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("visible");});
-document.querySelector("#menuButton").addEventListener("click",()=>document.querySelector(".navigation").classList.toggle("menu-open"));
-document.querySelector("#fullscreen").addEventListener("click",()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.();});
-
-const canvas=document.querySelector("#snow"),ctx=canvas.getContext("2d");
-let width=0,height=0,flakes=[];
-function resize(){
- const dpr=Math.min(devicePixelRatio||1,2);width=canvas.width=innerWidth*dpr;height=canvas.height=innerHeight*dpr;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";
- flakes=Array.from({length:Math.min(90,Math.floor(innerWidth/13))},()=>({x:Math.random()*width,y:Math.random()*height,r:(Math.random()*1.5+.35)*dpr,s:(Math.random()*.45+.18)*dpr,p:Math.random()*6}));
-}
-function draw(){
- ctx.clearRect(0,0,width,height);
- for(const f of flakes){f.y+=f.s;f.x+=Math.sin(f.p+=.008)*.18;if(f.y>height+5){f.y=-5;f.x=Math.random()*width;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(238,247,247,.7)";ctx.fill();}
- requestAnimationFrame(draw);
-}
-addEventListener("resize",resize);resize();draw();connectDiscord();
+const chapters=[...document.querySelectorAll(".chapter")];
+const dots=[...document.querySelectorAll("#chapterDots a")];
+let current=0;
+const observer=new IntersectionObserver(entries=>{for(const entry of entries){if(entry.isIntersecting&&entry.intersectionRatio>.42){current=chapters.indexOf(entry.target);dots.forEach((d,i)=>d.classList.toggle("active",i===current));document.querySelectorAll(".chapter-nav a").forEach(a=>a.classList.toggle("active",a.hash===("#"+chapters[current].id)));}}},{threshold:[.42,.65]});
+chapters.forEach(s=>observer.observe(s));
+function go(n){const index=Math.max(0,Math.min(chapters.length-1,n));chapters[index].scrollIntoView({behavior:"smooth"});}
+document.querySelector("#prevChapter").onclick=()=>go(current-1);
+document.querySelector("#nextChapter").onclick=()=>go(current+1);
+document.addEventListener("keydown",e=>{if(["ArrowDown","PageDown"].includes(e.key)&&!e.target.matches("input,textarea")){e.preventDefault();go(current+1)}if(["ArrowUp","PageUp"].includes(e.key)&&!e.target.matches("input,textarea")){e.preventDefault();go(current-1)}});
+const audio=document.querySelector("#audio"),audioPlay=document.querySelector("#audioPlay"),audioHint=document.querySelector("#audioHint");
+function toggleAudio(){if(audio.paused){audio.play().then(()=>{audioPlay.textContent="Ⅱ";audioHint.textContent="МУЗЫКА ВОСПРОИЗВОДИТСЯ";document.querySelector("#equalizer").classList.add("playing")}).catch(()=>audioHint.textContent="ДОБАВЬТЕ MP3 В /public/assets/");}else{audio.pause();audioPlay.textContent="▶";audioHint.textContent="МУЗЫКА НА ПАУЗЕ";document.querySelector("#equalizer").classList.remove("playing")}}
+audioPlay.onclick=toggleAudio;document.querySelector("#listen").onclick=toggleAudio;document.querySelector("#soundToggle").onclick=toggleAudio;
+async function loadNews(){const grid=document.querySelector("#newsGrid");try{const res=await fetch("/data/news.json?"+Date.now());if(!res.ok)throw Error("feed");const data=await res.json();const items=(data.items||[]).slice(0,9);document.querySelector("#updatedAt").textContent="ОБНОВЛЕНО "+(data.updatedAt?new Date(data.updatedAt).toLocaleString("ru-RU"):"");if(!items.length)throw Error("empty");grid.innerHTML=items.map((item,i)=>`<article class="news-card"><a class="news-image" href="${safe(item.url)}" target="_blank" rel="noreferrer"><img loading="lazy" src="${safe(item.image||fallbacks[i%fallbacks.length])}" alt="" onerror="this.src='${fallbacks[i%fallbacks.length]}'"><span>${safe(item.category||"КУЛЬТУРА")}</span></a><div class="news-body"><time>${safe(formatDate(item.date))}</time><h3><a href="${safe(item.url)}" target="_blank" rel="noreferrer">${safe(item.title)}</a></h3><p>${safe(item.description||"Откройте публикацию, чтобы узнать подробности.")}</p><small>${safe(item.source||"Источник")}</small></div></article>`).join("");}catch{document.querySelector("#updatedAt").textContent="ЛЕНТА БУДЕТ ОБНОВЛЕНА АВТОМАТИЧЕСКИ";grid.innerHTML='<article class="news-loading">Новости временно недоступны. Загляните в раздел источников ниже.</article>';}}
+const fallbacks=["https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=85","https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85"];
+function safe(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function formatDate(v){if(!v)return"ДАТА НЕ УКАЗАНА";const d=new Date(v);return Number.isNaN(+d)?"":d.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}).toUpperCase();}
+loadNews();
+const canvas=document.querySelector("#snow"),ctx=canvas.getContext("2d");let w=0,h=0,flakes=[];
+function resize(){const d=Math.min(devicePixelRatio||1,2);w=canvas.width=innerWidth*d;h=canvas.height=innerHeight*d;canvas.style.width=innerWidth+"px";canvas.style.height=innerHeight+"px";flakes=Array.from({length:Math.min(85,Math.floor(innerWidth/15))},()=>({x:Math.random()*w,y:Math.random()*h,r:(Math.random()*1.4+.3)*d,s:(Math.random()*.5+.15)*d,p:Math.random()*7}));}
+function draw(){ctx.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.s;f.x+=Math.sin(f.p+=.01)*.2;if(f.y>h){f.y=-3;f.x=Math.random()*w;}ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fillStyle="rgba(236,245,245,.62)";ctx.fill();}requestAnimationFrame(draw);}
+addEventListener("resize",resize);resize();draw();
